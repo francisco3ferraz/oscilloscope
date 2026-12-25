@@ -13,6 +13,11 @@ Newest first.
 - **Decision:** every stage ends with measured results in these documents.
 - **Decision:** drop the plan to replace the Nucleo with a custom circuit board as a last stage.
 - **Decision:** delete the test program and restart the repository. Stage 1 begins again with registers, because the first version worked but taught little.
+- Wrote the stage 1 program in `firmware/blink`. It sets `PA5` as an output and flips it through registers. With ST's delay function, `LD2` blinked about once a second by eye.
+- **Decision:** write the delay through registers too, using SysTick, a countdown timer inside the processor. It counts at 84 MHz / 8 = 10.5 MHz, so 500 ms is 5,250,000 counts. On the board it blinks about once a second by eye; this has not been timed.
+- The first version of that delay was wrong. It counted 8,000,000 cycles, which is 500 ms at 16 MHz but only about 95 ms at the 84 MHz set by the generated code. At 84 MHz, 500 ms does not fit in SysTick's 24-bit counter, so the final version uses the slower clock, divided by 8.
+- Paused the program in the debugger and read port A's mode register (`MODER`) before changing it: `0xA80000A0`. The manual's starting value is `0xA8000000`; the difference is the two serial pins, `PA2` and `PA3`, set up by the generated code.
+- **Decision:** start stage 2 before closing stage 1. Still to do for stage 1: measure the blink rate, take a photo, and explain the program without notes.
 
 ## 23 December 2026
 

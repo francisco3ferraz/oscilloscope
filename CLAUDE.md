@@ -22,8 +22,10 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 
 ## Current state
 
-- **Next step:** begin stage 1. Explain what a register is, then have the owner find `GPIOx_MODER` in RM0390 and say which bits belong to pin 5 and which value means output. Only then create the project.
-- No firmware, viewer or circuits exist. An earlier HAL version of blink worked on 25 December 2026 and was deleted on purpose, so that the owner builds it with registers.
+- **Next step:** continue stage 2. The ADC was introduced as a ruler: 12 bits, 0-4095, reference = the 3.26 V supply. The owner has not yet answered: how many mV is one step, what voltage is a reading of 1000, what is the formula from reading to volts, and what does the program report for a 2.00 V pin if it assumes 3.30 V? Get those answers, then create the project.
+- **Stage 1 is still open:** the owner chose to move on. `firmware/blink` drives `PA5` and SysTick through registers and works: about one blink per second by eye. Missing: a timed blink rate (60 blinks should take 59-61 s), a photo, and the owner's explanation without notes.
+- **Worth revisiting in that explanation:** hex to binary, the difference between a mask (which bits) and a value (what goes in them), and what the processor can't do while it waits in an empty loop.
+- No viewer or circuits exist.
 - The Nucleo and the tools work: building, flashing and pausing in the debugger were all tested.
 - The panel is untested. The driver board is not bought: it waits until stage 3 works.
 
@@ -32,7 +34,9 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 - Arch Linux running directly on the PC, with STM32CubeIDE 2.3.0, STM32CubeMX 6.19.0 and `stlink`.
 - Projects go in `firmware/<name>`. The CubeIDE workspace is `~/STM32CubeIDE/workspace_2.3.0`: never put it inside a project folder. Import projects without copying them.
 - The board's serial port is `/dev/ttyACM0`, readable without `sudo`.
-- By default CubeMX configures `PA5` through HAL when started from the board. For stage 1, reset that pin in CubeMX so the owner's register code does the work.
+- When CubeMX starts from the board, it offers board drivers (LED, button) and demonstration code: unselect them all, or `PA5` is configured for you.
+- The generated clock setup runs the chip at 84 MHz, from the internal 16 MHz clock.
+- `HAL_Delay` and HAL timeouts depend on SysTick. `firmware/blink` takes SysTick over, so they would hang there; don't copy its delay into a project that uses HAL serial.
 - Updating CubeIDE needs a manual download from ST, so stay on 2.3.0 unless there is a reason.
 
 ## Open items

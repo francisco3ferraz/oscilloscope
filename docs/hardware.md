@@ -18,6 +18,15 @@ We have this board. Confirmed on 25 December 2026: it powers up over USB, `LD2` 
 | Analog input `A0` | Pin `PA0` |
 | Serial link to the PC | `USART2`, through the ST-Link's USB |
 
+### Current wiring
+
+As of 25 December 2026:
+
+| Nucleo | Connected to |
+|---|---|
+| USB (ST-Link) | PC |
+| All pins | Nothing |
+
 ## Screen
 
 It comes from the lid of an Asus Eee PC T101MT.
