@@ -1,0 +1,5 @@
+firmware/*/Debug/
+firmware/*/Release/
+# Debug settings contain absolute home folder paths
+*.launch
+.metadata/
