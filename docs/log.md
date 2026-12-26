@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 26 December 2026
+
+- Created `firmware/voltmeter`. It reads `A0` through the ADC's registers twice a second and sends the raw reading (0-4095) to the PC as text, at 115200 bits per second.
+- The ADC's clock is set to 84 MHz / 4 = 21 MHz. The power-on setting would give 42 MHz, above the 36 MHz limit (the limit is from memory: check the datasheet).
+- First measurements of `A0`, as raw readings:
+
+| `A0` connected to | Readings | Average | In volts, with a 3.26 V reference |
+|---|---|---|---|
+| Nothing | 32 to 677, wandering | - | Meaningless: nothing sets the voltage |
+| GND | 0 to 2 (16 readings) | 0.75 | 0.0006 V |
+| 3V3 | 4091 to 4095 (7 readings) | 4092.9 | 3.258 V |
+
+- The 3V3 result cannot confirm the supply voltage. The ADC measures against that same supply, so it would read close to 4095 at any supply voltage.
+- Built the serial half first, with a number that counted up, so that a fault could only be in one place. The bytes that arrived for 9 and 10 were correct.
+- Mistakes found on the way:
+  - Sending the size of the text's memory instead of the length of the text. Short readings would have carried extra bytes.
+  - Making that memory too small. It needs 7 bytes: 4 digits, 2 line-ending characters and the zero that C adds to the end of text.
+  - Switching on the clock of ADC2 instead of ADC1.
+  - Waiting for the "finished" flag with SysTick's bit instead of the ADC's (`EOC`, bit 1 of `ADC1->SR`). The program would have waited forever.
+- Serial as text carries about 1,920 readings per second at most (6 bytes each, 10 bits per byte). The ADC is far faster, so stage 3 has to store a burst in memory first and send it afterwards.
+- Still to do for stage 2: send volts instead of raw readings. Not decided yet: whole millivolts, or decimals, which need an extra project setting.
+
 ## 25 December 2026
 
 - Powered up the Nucleo for the first time, over USB with nothing on its pins. The PC sees its ST-Link and the `NOD_F446RE` drive.

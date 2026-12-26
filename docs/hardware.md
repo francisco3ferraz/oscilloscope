@@ -4,7 +4,7 @@
 
 ## STM32 board: Nucleo-F446RE
 
-We have this board. Confirmed on 25 December 2026: it powers up over USB, `LD2` blinks, and the PC sees its ST-Link (USB ID `0483:374b`, V2.1) and a drive labelled `NOD_F446RE`. ST's programmer reads the chip as an STM32F446xx (Cortex-M4) with 512 KB of flash, supplied at 3.26 V. The other figures below are from memory, so check them against ST's datasheet and board manual before relying on them.
+We have this board. Confirmed on 25 December 2026: it powers up over USB, `LD2` blinks, and the PC sees its ST-Link (USB ID `0483:374b`, V2.1) and a drive labelled `NOD_F446RE`. ST's programmer reads the chip as an STM32F446xx (Cortex-M4) with 512 KB of flash, supplied at 3.26 V. `A0` and the serial link were checked in ST's board manual (UM1724) and work in `firmware/voltmeter`. The other figures below are from memory, so check them against ST's datasheet and board manual before relying on them.
 
 | Item | Value |
 |---|---|
@@ -20,12 +20,13 @@ We have this board. Confirmed on 25 December 2026: it powers up over USB, `LD2` 
 
 ### Current wiring
 
-As of 25 December 2026:
+As of 26 December 2026:
 
 | Nucleo | Connected to |
 |---|---|
 | USB (ST-Link) | PC |
-| All pins | Nothing |
+| `A0` | `3V3`, with one jumper wire |
+| All other pins | Nothing |
 
 ## Screen
 

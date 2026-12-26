@@ -22,7 +22,10 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 
 ## Current state
 
-- **Next step:** continue stage 2. The ADC was introduced as a ruler: 12 bits, 0-4095, reference = the 3.26 V supply. The owner has not yet answered: how many mV is one step, what voltage is a reading of 1000, what is the formula from reading to volts, and what does the program report for a 2.00 V pin if it assumes 3.30 V? Get those answers, then create the project.
+- **Next step:** finish stage 2. `firmware/voltmeter` reads `A0` through ADC1's registers and sends raw readings over serial: 0-2 on GND, 4091-4095 on 3V3. Missing: sending volts instead of raw readings, a photo, and the owner's explanation without notes. The owner derived `reading * (vref / 4096)` and must now choose between whole millivolts (`vref` = 3260, recommended) and `float` (needs float support for `snprintf` switched on in the project settings). For millivolts, first get answers to: what does `reading * (3260 / 4096)` give in C, how should it be reordered, and does the largest intermediate value fit in a `uint32_t`?
+- **Shaky in stage 2, worth revisiting:** `sizeof` an array versus the length `snprintf` returns, why `|=` cannot turn a 1 into a 0, matching a mask to its register, and why the 3V3 reading cannot confirm the supply voltage (asked twice, not answered).
+- **Leftover in `firmware/voltmeter`:** `reading = 8` in the setup is unused.
+- `A0` is still wired to `3V3` with one jumper wire.
 - **Stage 1 is still open:** the owner chose to move on. `firmware/blink` drives `PA5` and SysTick through registers and works: about one blink per second by eye. Missing: a timed blink rate (60 blinks should take 59-61 s), a photo, and the owner's explanation without notes.
 - **Worth revisiting in that explanation:** hex to binary, the difference between a mask (which bits) and a value (what goes in them), and what the processor can't do while it waits in an empty loop.
 - No viewer or circuits exist.
@@ -35,7 +38,8 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 - Projects go in `firmware/<name>`. The CubeIDE workspace is `~/STM32CubeIDE/workspace_2.3.0`: never put it inside a project folder. Import projects without copying them.
 - The board's serial port is `/dev/ttyACM0`, readable without `sudo`.
 - When CubeMX starts from the board, it offers board drivers (LED, button) and demonstration code: unselect them all, or `PA5` is configured for you.
-- The generated clock setup runs the chip at 84 MHz, from the internal 16 MHz clock.
+- The generated clock setup runs the chip at 84 MHz, from the internal 16 MHz clock. The ADC needs `ADCPRE` = `01` (21 MHz): the power-on setting gives 42 MHz, above its 36 MHz limit (from memory, check the datasheet).
+- To read the serial port: `stty -F /dev/ttyACM0 115200 raw -echo`, then `cat /dev/ttyACM0`. Only one program should read it at a time.
 - `HAL_Delay` and HAL timeouts depend on SysTick. `firmware/blink` takes SysTick over, so they would hang there; don't copy its delay into a project that uses HAL serial.
 - Updating CubeIDE needs a manual download from ST, so stay on 2.3.0 unless there is a reason.
 
@@ -65,7 +69,8 @@ Stages: 1 blink, 2 read a voltage, 3 capture and plot, 4 trigger, 5 analog input
 | Part | Facts | Confidence |
 |---|---|---|
 | Nucleo-F446RE | STM32F446, Cortex-M4, 512 KB flash, 3.26 V supply | Read by ST's programmer |
-| Nucleo-F446RE | 3 ADCs, 12-bit, 2.4 Msps each; 128 KB RAM; `A0` = `PA0`; serial = `USART2` | From memory, check ST's datasheet |
+| Nucleo-F446RE | 3 ADCs, 12-bit, 2.4 Msps each; 128 KB RAM | From memory, check ST's datasheet |
+| Nucleo-F446RE | `A0` = `PA0` = ADC1 channel 0; serial = `USART2` | Board manual (UM1724) and CubeMX; tested in `firmware/voltmeter` |
 | Nucleo-F446RE | `LD2` = `PA5` | Tested: the blink program drove it |
 | Panel | HannStar `HSD100IFW1` Rev 1-F01 | Read from label |
 | Panel interface | 1024x600, 30-pin, single-channel 6-bit LVDS, 3.3 V logic, 5 V backlight | Specification; order of pins 27-30 is inferred |
