@@ -22,7 +22,21 @@ Newest first.
   - Switching on the clock of ADC2 instead of ADC1.
   - Waiting for the "finished" flag with SysTick's bit instead of the ADC's (`EOC`, bit 1 of `ADC1->SR`). The program would have waited forever.
 - Serial as text carries about 1,920 readings per second at most (6 bytes each, 10 bits per byte). The ADC is far faster, so stage 3 has to store a burst in memory first and send it afterwards.
-- Still to do for stage 2: send volts instead of raw readings. Not decided yet: whole millivolts, or decimals, which need an extra project setting.
+- **Decision:** send the voltage in millivolts, with decimals. This needs the project setting that lets the small C library (newlib-nano) print decimals.
+- The program now sends millivolts, as `reading * (3260 / 4096)`. One step of the ADC is about 0.8 mV. Measurements of `A0`:
+
+| `A0` connected to | Readings | Lowest | Highest | Average |
+|---|---|---|---|---|
+| GND | 15 | 0.00 mV | 7.16 mV | 1.27 mV |
+| 3V3 | 21 | 3251.25 mV | 3259.20 mV | 3257.12 mV |
+
+- This passes the stage 2 test: about 0 V on GND and about 3.3 V on 3V3. On GND, 13 of the 15 readings were at most 2 steps from zero; the other two were 6.37 and 7.16 mV (8 and 9 steps). Their cause was not investigated.
+- Mistakes found while converting:
+  - Dividing 3260 by 4096 as whole numbers. C drops the decimals, so the result was 0. One of the two numbers has to be a `float`.
+  - Leaving the text's memory at 7 bytes. `3259.20` with its line ending and final zero needs 10.
+- The clock divider is now set in two steps: clear both of its bits, then write the new value. Setting bits alone cannot turn a 1 into a 0.
+- Explained the program from pin to PC screen, one step at a time.
+- Still to do for stage 2: take a photo.
 
 ## 25 December 2026
 

@@ -25,10 +25,9 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 
 ## Current state
 
-- **Next step:** finish stage 2. `firmware/voltmeter` reads `A0` through ADC1's registers and sends raw readings over serial: 0-2 on GND, 4091-4095 on 3V3. Missing: sending volts instead of raw readings, a photo, and the owner's explanation without notes. The owner derived `reading * (vref / 4096)` and must now choose between whole millivolts (`vref` = 3260, recommended) and `float` (needs float support for `snprintf` switched on in the project settings). For millivolts, first get answers to: what does `reading * (3260 / 4096)` give in C, how should it be reordered, and does the largest intermediate value fit in a `uint32_t`?
-- **Shaky in stage 2, worth revisiting:** `sizeof` an array versus the length `snprintf` returns, why `|=` cannot turn a 1 into a 0, matching a mask to its register, and why the 3V3 reading cannot confirm the supply voltage (asked twice, not answered).
-- **Leftover in `firmware/voltmeter`:** `reading = 8` in the setup is unused.
-- `A0` is still wired to `3V3` with one jumper wire.
+- **Next step:** finish stage 2. `firmware/voltmeter` reads `A0` through ADC1's registers and sends millivolts as a `float` over serial (float printing is on in the project settings). The "Done when" test passed: 0.00-7.16 mV on GND, 3251.25-3259.20 mV on 3V3. The owner explained the whole chain correctly, prompted one step at a time. Missing: a photo.
+- **Stage 2 points answered with guidance on 26 December 2026:** `sizeof` versus the length `snprintf` returns, why `|=` cannot turn a 1 into a 0, matching a mask to its register, and why the 3V3 reading cannot confirm the supply voltage. Building a mask for a group of bits (`3U << 16`) took three tries: check it again in stage 3.
+- `A0` is wired to `GND` with one jumper wire.
 - **Stage 1 is still open:** the owner chose to move on. `firmware/blink` drives `PA5` and SysTick through registers and works: about one blink per second by eye. Missing: a timed blink rate (60 blinks should take 59-61 s), a photo, and the owner's explanation without notes.
 - **Worth revisiting in that explanation:** hex to binary, the difference between a mask (which bits) and a value (what goes in them), and what the processor can't do while it waits in an empty loop.
 - No viewer or circuits exist.

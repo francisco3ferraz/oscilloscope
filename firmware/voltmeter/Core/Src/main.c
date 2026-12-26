@@ -90,10 +90,10 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  uint32_t reading = 8;
 
-  GPIOA->MODER |= 0b11;
-  RCC->APB2ENR |= (1U << 8);
+  GPIOA->MODER |= 0x3; // turn on A0 for Analog
+  RCC->APB2ENR |= (1U << 8); // Power ADC1
+  ADC123_COMMON->CCR &= ~(3U << 16);
   ADC123_COMMON->CCR |= (1U << 16);
   ADC1->CR2 |= 1U;
   HAL_Delay(1);
@@ -108,10 +108,10 @@ int main(void)
     /* USER CODE BEGIN 3 */
 	ADC1->CR2 |= (1U << 30);
 	while ((ADC1->SR & ADC_SR_EOC) == 0U) {}
-	reading = ADC1->DR;
+	float reading = ADC1->DR * (3260 / (float) 4096);
 
-	char str[7];
-	int len = snprintf(str, sizeof(str), "%lu\r\n", reading);
+	char str[10];
+	int len = snprintf(str, sizeof(str), "%.2f\r\n", reading);
 	uint8_t *data = (uint8_t *)str;
 
 	if (HAL_UART_Transmit(&huart2, data, len, 12) != HAL_OK)

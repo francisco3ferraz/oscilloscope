@@ -25,7 +25,7 @@ As of 26 December 2026:
 | Nucleo | Connected to |
 |---|---|
 | USB (ST-Link) | PC |
-| `A0` | `3V3`, with one jumper wire |
+| `A0` | `GND`, with one jumper wire |
 | All other pins | Nothing |
 
 ## Screen
