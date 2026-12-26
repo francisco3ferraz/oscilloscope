@@ -34,11 +34,15 @@ Newest first.
 - Mistakes found while converting:
   - Dividing 3260 by 4096 as whole numbers. C drops the decimals, so the result was 0. One of the two numbers has to be a `float`.
   - Leaving the text's memory at 7 bytes. `3259.20` with its line ending and final zero needs 10.
-- The clock divider is now set in two steps: clear both of its bits, then write the new value. Setting bits alone cannot turn a 1 into a 0.
+- The clock divider is now set in two steps: clear both of its bits, then write the new value. Setting bits alone cannot turn a 1 into a 0. The first two tries cleared a single wrong bit (11, then 10); the right mask is two 1s moved to bit 16, `3U << 16`.
+- The measurements above were taken before that divider change. The new version builds, but its readings were not written down. The divider value should be the same as before.
 - Explained the program from pin to PC screen, one step at a time.
+- **Decision:** close stage 1 as it is. The LED blinks about once a second by eye, but the rate was not timed, there is no photo, and the program was not explained without notes.
 - Took a photo of the board during the GND test. **Stage 2 is complete.**
 
 ![The Nucleo board on USB power, with a jumper wire from A0 to GND](images/voltmeter.jpg)
+
+- Started stage 3 with the idea of samples and sample rate. Nothing built yet.
 
 ## 25 December 2026
 

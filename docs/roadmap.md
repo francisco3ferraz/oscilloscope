@@ -12,12 +12,16 @@ The clocks and serial link use ST's tools and library. The pins, ADC, timers and
 
 ## Stage 1: blink an LED
 
+**Status:** closed on 26 December 2026 without meeting every condition. The LED blinks, but its rate was only checked by eye.
+
 Create a project for the Nucleo-F446RE and blink `LD2` by writing to the chip's registers, using ST's reference manual (RM0390). The board and the tools are already set up and tested.
 
 **Learn:** the tools, registers, changing single bits, output pins, the debugger.
 **Done when:** the LED blinks at a chosen rate through registers alone, and the program can be paused in the debugger.
 
 ## Stage 2: read a voltage
+
+**Status:** done on 26 December 2026. Measurements are in the [log](log.md).
 
 Read `A0` and send the value to the PC over serial.
 

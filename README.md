@@ -2,7 +2,7 @@
 
 A homemade oscilloscope built from an STM32 board and the touchscreen of an old Asus Eee PC T101MT netbook. The goal is to learn embedded programming and electronics, and end up with a usable tool.
 
-**Status (26 December 2026):** the screen has been taken apart and identified, and the STM32 board and its tools are tested. The LED program of [stage 1](docs/roadmap.md#stage-1-blink-an-led) works, but its blink rate has not been timed yet. [Stage 2](docs/roadmap.md#stage-2-read-a-voltage) is complete: the board measures a pin and sends the voltage to the PC in millivolts. Stage 3, capturing and plotting a signal, is next. No circuits yet.
+**Status (26 December 2026):** the screen has been taken apart and identified, and the STM32 board and its tools are tested. The LED program of [stage 1](docs/roadmap.md#stage-1-blink-an-led) works, but its blink rate was only checked by eye. [Stage 2](docs/roadmap.md#stage-2-read-a-voltage) is complete: the board measures a pin and sends the voltage to the PC in millivolts. Stage 3, capturing and plotting a signal, is next. No circuits yet.
 
 ## How it fits together
 

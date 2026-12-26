@@ -28,6 +28,8 @@ As of 26 December 2026:
 | `A0` | `GND`, with one jumper wire |
 | All other pins | Nothing |
 
+In the [photo](images/voltmeter.jpg), the wire is on the outer double row of pins (`CN7`), not on the inner sockets labelled `A0` and `GND`. The exact pin numbers were not checked.
+
 ## Screen
 
 It comes from the lid of an Asus Eee PC T101MT.

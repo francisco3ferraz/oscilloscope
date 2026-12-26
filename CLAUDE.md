@@ -25,12 +25,13 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 
 ## Current state
 
-- **Next step:** start stage 3 (capture and plot a burst). Nothing is built or decided for it yet.
+- **Next step:** continue stage 3 (capture and plot a burst) from the idea of sample rate. The owner was told what a sample and a sample rate are, with the example 200 samples/s on a wave repeating 10 times/s = 20 samples per repeat. Get the answer to the open question: at the voltmeter's 2 samples/s, how many samples per repeat does a wave repeating 100 times/s get, and can its shape be drawn? Nothing is built or decided for stage 3 yet.
 - **Stage 2 is complete.** `firmware/voltmeter` reads `A0` through ADC1's registers and sends millivolts as a `float` over serial (float printing is on in the project settings). The "Done when" test passed: 0.00-7.16 mV on GND, 3251.25-3259.20 mV on 3V3. The owner explained the whole chain correctly, prompted one step at a time. Photo: `docs/images/voltmeter.jpg`.
 - **Stage 2 points answered with guidance on 26 December 2026:** `sizeof` versus the length `snprintf` returns, why `|=` cannot turn a 1 into a 0, matching a mask to its register, and why the 3V3 reading cannot confirm the supply voltage. Building a mask for a group of bits (`3U << 16`) took three tries: check it again in stage 3.
-- `A0` is wired to `GND` with one jumper wire.
-- **Stage 1 is still open:** the owner chose to move on. `firmware/blink` drives `PA5` and SysTick through registers and works: about one blink per second by eye. Missing: a timed blink rate (60 blinks should take 59-61 s), a photo, and the owner's explanation without notes.
-- **Worth revisiting in that explanation:** hex to binary, the difference between a mask (which bits) and a value (what goes in them), and what the processor can't do while it waits in an empty loop.
+- **Not confirmed:** readings after the last change to `firmware/voltmeter` (clearing the clock divider bits first). It builds; the measurements above are from just before it.
+- `A0` is wired to `GND` with one jumper wire, on the outer `CN7` pins (seen in the photo).
+- **Stage 1 is closed as is, by the owner's decision (26 December 2026).** `firmware/blink` drives `PA5` and SysTick through registers and works: about one blink per second by eye. Never done: a timed blink rate, a photo, and the owner's explanation without notes. Don't present the rate as measured.
+- **From stage 1, worth revisiting when it comes up:** hex to binary, the difference between a mask (which bits) and a value (what goes in them), and what the processor can't do while it waits in an empty loop.
 - No viewer or circuits exist.
 - The Nucleo and the tools work: building, flashing and pausing in the debugger were all tested.
 - The panel is untested. The driver board is not bought: it waits until stage 3 works.
