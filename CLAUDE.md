@@ -10,7 +10,10 @@ The documents in `docs/` are written for humans and hold the full detail. This f
 - Teach one step at a time, in this order: why the step exists, the concept, the owner builds it, the owner explains it back. Move on only when the explanation holds up.
 - Never give a list of clicks or commands without the reason for them.
 - If an approach is not decided in this file, ask before choosing one.
-- The owner knows programming but only basic electronics: go slowly on circuits.
+- The owner knows programming but is new to electronics, microcontrollers, registers and C details such as `sizeof`, pointers and masks. Assume no prior knowledge of these: explain each new word, register name or abbreviation before using it.
+- Keep guiding with hints instead of straight answers: the owner likes that. But explain the idea first, so that the question can be answered from what was just said.
+- Write simply: short messages, short sentences, everyday words. One idea and one question per message. No side facts, no previews of later stages, and no tables unless they are really needed.
+- When the owner is stuck or guesses, make the step smaller and show a worked example with other numbers.
 - Tool installation and repo chores are not the learning goal: do those directly when asked.
 
 ## Decided approach
