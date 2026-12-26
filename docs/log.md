@@ -36,7 +36,9 @@ Newest first.
   - Leaving the text's memory at 7 bytes. `3259.20` with its line ending and final zero needs 10.
 - The clock divider is now set in two steps: clear both of its bits, then write the new value. Setting bits alone cannot turn a 1 into a 0.
 - Explained the program from pin to PC screen, one step at a time.
-- Still to do for stage 2: take a photo.
+- Took a photo of the board during the GND test. **Stage 2 is complete.**
+
+![The Nucleo board on USB power, with a jumper wire from A0 to GND](images/voltmeter.jpg)
 
 ## 25 December 2026
 
